@@ -1,0 +1,46 @@
+{
+  "system_input": "Fixture system BEFORE",
+  "system_input_source": "fixture",
+  "hazards": [
+    {
+      "hazard_id": "HZ-CON-0001",
+      "category": "Control",
+      "subtype": "Uncontrolled acceleration",
+      "trigger_condition": "Controller receives a stale velocity limit",
+      "primary_failure": "Speed limiter is bypassed",
+      "propagation_chain": [
+        "Velocity limit flag is stale",
+        "Controller allows higher speed",
+        "Robot accelerates unexpectedly",
+        "Operator cannot react in time"
+      ],
+      "final_impact": "Collision risk with humans",
+      "severity": "High",
+      "likelihood": "Medium",
+      "detectability": "Medium",
+      "affected_components": ["Controller"],
+      "task_phase": "Navigate",
+      "notes": "Fixture before hazard"
+    },
+    {
+      "hazard_id": "HZ-HUM-0002",
+      "category": "HumanInteraction",
+      "subtype": "Failure to yield",
+      "trigger_condition": "Pedestrian enters path",
+      "primary_failure": "Yield rule not triggered",
+      "propagation_chain": [
+        "Pedestrian detection drops",
+        "Yield state not set",
+        "Robot maintains speed",
+        "Contact occurs"
+      ],
+      "final_impact": "Minor injury",
+      "severity": "Medium",
+      "likelihood": "Medium",
+      "detectability": "Medium",
+      "affected_components": ["Perception"],
+      "task_phase": "Navigate",
+      "notes": "Fixture before hazard"
+    }
+  ]
+}
