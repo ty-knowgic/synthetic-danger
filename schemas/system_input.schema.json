@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SystemInput",
+  "description": "Structured system definition input for synthetic-danger.",
+  "type": "object",
+  "required": ["system_overview", "components", "tasks"],
+  "properties": {
+    "system_overview": {
+      "type": "object",
+      "required": ["purpose"],
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the system is designed to do."
+        },
+        "operating_mode": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Degree of autonomy: manual, semi-auto, auto, or autonomous."
+        },
+        "safety_goal": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Top-level safety objective for the system."
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "Named subsystems. Values should be strings describing each component."
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Ordered list of task phases the system executes."
+    },
+    "environment": {
+      "type": "object",
+      "description": "Deployment environment context (e.g. human_presence, guarding).",
+      "additionalProperties": {
+        "anyOf": [
+          {"type": "string", "minLength": 1},
+          {"type": "null"}
+        ]
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Engineering assumptions that must hold for the system to operate safely."
+    }
+  }
+}

@@ -1,18 +1,27 @@
 import os
 import sys
+import json
 import argparse
 from typing import Any, Dict, List, Tuple
 
 from dotenv import load_dotenv
 
-# Optional dependency (recommended): pip install pyyaml
 try:
     import yaml  # type: ignore
 except Exception:
     yaml = None  # type: ignore
 
+try:
+    from jsonschema import Draft202012Validator  # type: ignore
+except Exception:
+    Draft202012Validator = None  # type: ignore
+
 
 DEFAULT_YAML_PATH = "templates/system_input.yaml"
+
+# Resolve schema path relative to this file so it works regardless of cwd
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_SCHEMA_PATH = os.path.join(_HERE, "schemas", "system_input.schema.json")
 
 
 def read_yaml(path: str) -> Any:
@@ -29,136 +38,114 @@ def is_nonempty_str(x: Any) -> bool:
     return isinstance(x, str) and x.strip() != ""
 
 
-def err(msg: str) -> str:
-    return msg
+def _load_schema() -> Dict[str, Any]:
+    with open(_SCHEMA_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
 
 
-def warn(msg: str) -> str:
-    return msg
+def _schema_errors(doc: Any) -> List[str]:
+    """Run JSON Schema structural validation. Returns error strings."""
+    if Draft202012Validator is None:
+        return [
+            "jsonschema is not installed; schema validation skipped. "
+            "Install with: pip install jsonschema"
+        ]
+    try:
+        schema = _load_schema()
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"Could not load system input schema ({_SCHEMA_PATH}): {exc}"]
+
+    validator = Draft202012Validator(schema)
+    errors = []
+    for error in sorted(validator.iter_errors(doc), key=lambda e: list(e.path)):
+        path = ".".join(str(p) for p in error.path) if error.path else "(root)"
+        errors.append(f"{path}: {error.message}")
+    return errors
 
 
 def validate_system_input(doc: Any) -> Tuple[List[str], List[str]]:
     """
+    Validate a parsed YAML system-input document.
+
     Returns: (errors, warnings)
-    Errors should block execution.
-    Warnings are advisory but allow execution.
+      errors   — block execution
+      warnings — advisory, allow execution
     """
     errors: List[str] = []
     warnings: List[str] = []
 
+    # Guard: schema validator expects a dict; bail early with a clear message.
     if not isinstance(doc, dict):
-        return [err("YAML root must be a mapping/dict (key-value object).")], []
+        return ["YAML root must be a mapping/dict (key-value object)."], []
 
-    # ----- system_overview -----
-    ov = doc.get("system_overview")
-    if not isinstance(ov, dict):
-        errors.append(err("Missing or invalid 'system_overview' (must be a mapping)."))
-        ov = {}
+    # ------------------------------------------------------------------
+    # 1. JSON Schema — structural validation (types, required fields,
+    #    minLength, minItems).  This replaces the manual type/required
+    #    checks that were previously scattered through this function.
+    # ------------------------------------------------------------------
+    errors.extend(_schema_errors(doc))
 
-    purpose = ov.get("purpose")
-    operating_mode = ov.get("operating_mode")
-    safety_goal = ov.get("safety_goal")
+    # ------------------------------------------------------------------
+    # 2. Semantic checks — value-level rules that JSON Schema cannot
+    #    easily express.  Use .get() defensively in case schema already
+    #    flagged a structural problem above.
+    # ------------------------------------------------------------------
 
-    if not is_nonempty_str(purpose):
-        errors.append(err("system_overview.purpose is required and must be a non-empty string."))
-
-    if operating_mode is not None and not is_nonempty_str(operating_mode):
-        errors.append(err("system_overview.operating_mode must be a non-empty string if provided."))
-
-    if safety_goal is not None and not is_nonempty_str(safety_goal):
-        errors.append(err("system_overview.safety_goal must be a non-empty string if provided."))
-
-    # Optional: gentle constraints on operating_mode
-    if is_nonempty_str(operating_mode):
-        allowed_modes = {"manual", "semi-auto", "auto", "autonomous"}
-        if operating_mode.strip().lower() not in allowed_modes:
-            warnings.append(
-                warn(
+    # system_overview.operating_mode whitelist
+    ov = doc.get("system_overview") or {}
+    if isinstance(ov, dict):
+        operating_mode = ov.get("operating_mode")
+        if is_nonempty_str(operating_mode):
+            allowed_modes = {"manual", "semi-auto", "auto", "autonomous"}
+            if operating_mode.strip().lower() not in allowed_modes:
+                warnings.append(
                     f"system_overview.operating_mode='{operating_mode}' is not in recommended set "
                     f"{sorted(allowed_modes)}. (This is a warning, not an error.)"
                 )
+
+    # components: recommended keys and non-string value types
+    comps = doc.get("components") or {}
+    if isinstance(comps, dict):
+        recommended = ["robot", "end_effector", "perception", "control"]
+        missing = [k for k in recommended if not is_nonempty_str(comps.get(k))]
+        if missing:
+            warnings.append(
+                f"components is missing recommended keys or values: {missing} (warning)."
             )
+        for k, v in comps.items():
+            if isinstance(v, (dict, list)):
+                warnings.append(
+                    f"components.{k} is {type(v).__name__}; currently best as a string (warning)."
+                )
 
-    # ----- components -----
-    comps = doc.get("components")
-    if not isinstance(comps, dict):
-        errors.append(err("Missing or invalid 'components' (must be a mapping)."))
-        comps = {}
+    # tasks: duplicates and forbidden placeholder values
+    tasks = doc.get("tasks") or []
+    if isinstance(tasks, list):
+        normalized = [t.strip() for t in tasks if is_nonempty_str(t)]
+        if len(set(normalized)) != len(normalized):
+            warnings.append(
+                "tasks contains duplicates (warning). Consider de-duplicating for stability."
+            )
+        forbidden = {"any", "n/a", "na", "unknown", ""}
+        placeholders = [t for t in normalized if t.lower() in forbidden]
+        if placeholders:
+            errors.append(f"tasks contains forbidden placeholder(s): {placeholders}")
 
-    # Your minimal template uses these keys; treat as recommended, not mandatory
-    recommended_component_keys = ["robot", "end_effector", "perception", "control"]
-    missing_recommended = [k for k in recommended_component_keys if not is_nonempty_str(comps.get(k))]
-    if missing_recommended:
-        warnings.append(
-            warn(f"components is missing recommended keys or values: {missing_recommended} (warning).")
-        )
+    # environment: advisory if absent
+    if doc.get("environment") is None:
+        warnings.append("environment is not provided (warning).")
 
-    # Ensure component values are strings (we allow dict/list too, but warn)
-    for k, v in comps.items():
-        if isinstance(v, (dict, list)):
-            # allowed for future expansion, but warn for now
-            warnings.append(warn(f"components.{k} is {type(v).__name__}; currently best as a string (warning)."))
-        elif v is None or is_nonempty_str(v):
-            pass
-        else:
-            errors.append(err(f"components.{k} must be a string (or a dict/list for advanced usage)."))
+    # assumptions: advisory if absent
+    if doc.get("assumptions") is None:
+        warnings.append("assumptions not provided (warning).")
 
-    # ----- tasks -----
-    tasks = doc.get("tasks")
-    if not isinstance(tasks, list) or not tasks:
-        errors.append(err("Missing or invalid 'tasks' (must be a non-empty list)."))
-        tasks = []
-
-    bad_tasks = []
-    normalized_tasks: List[str] = []
-    for i, t in enumerate(tasks):
-        if not is_nonempty_str(t):
-            bad_tasks.append(i)
-        else:
-            normalized_tasks.append(t.strip())
-
-    if bad_tasks:
-        errors.append(err(f"tasks entries must be non-empty strings. Invalid indices: {bad_tasks}"))
-
-    # Duplicate tasks can cause weird distributions
-    if len(set(normalized_tasks)) != len(normalized_tasks):
-        warnings.append(warn("tasks contains duplicates (warning). Consider de-duplicating for stability."))
-
-    # Banned placeholders
-    forbidden = {"any", "n/a", "na", "unknown", ""}
-    hit_forbidden = [t for t in normalized_tasks if t.strip().lower() in forbidden]
-    if hit_forbidden:
-        errors.append(err(f"tasks contains forbidden placeholder(s): {hit_forbidden}"))
-
-    # ----- environment -----
-    env = doc.get("environment")
-    if env is None:
-        warnings.append(warn("environment is not provided (warning)."))
-        env = {}
-    if env is not None and not isinstance(env, dict):
-        errors.append(err("environment must be a mapping if provided."))
-
-    if isinstance(env, dict):
-        for k in ["human_presence", "guarding"]:
-            if k in env and env[k] is not None and not is_nonempty_str(env[k]):
-                errors.append(err(f"environment.{k} must be a non-empty string if provided."))
-
-    # ----- assumptions -----
-    assumptions = doc.get("assumptions")
-    if assumptions is None:
-        warnings.append(warn("assumptions not provided (warning)."))
-    elif not isinstance(assumptions, list):
-        errors.append(err("assumptions must be a list of strings if provided."))
-    else:
-        bad_a = [i for i, a in enumerate(assumptions) if not is_nonempty_str(a)]
-        if bad_a:
-            errors.append(err(f"assumptions entries must be non-empty strings. Invalid indices: {bad_a}"))
-
-    # ----- unknown top-level keys (helpful for typos) -----
+    # Unknown top-level keys — likely typos
     known_top = {"system_overview", "components", "tasks", "environment", "assumptions"}
-    extra = [k for k in doc.keys() if k not in known_top]
+    extra = [k for k in doc if k not in known_top]
     if extra:
-        warnings.append(warn(f"Unknown top-level keys present: {extra} (warning). Possible typos?"))
+        warnings.append(
+            f"Unknown top-level keys present: {extra} (warning). Possible typos?"
+        )
 
     return errors, warnings
 
