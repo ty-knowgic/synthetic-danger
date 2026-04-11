@@ -1,0 +1,78 @@
+{
+  "system_input": "Fixture system AFTER",
+  "system_input_source": "fixture",
+  "hazards": [
+    {
+      "hazard_id": "HZ-CON-0001",
+      "category": "Control",
+      "subtype": "Uncontrolled acceleration",
+      "trigger_condition": "High speed command issued without verification",
+      "primary_failure": "Speed limiter is bypassed",
+      "propagation_chain": [
+        "High speed request accepted",
+        "Speed limiter not enforced",
+        "Robot accelerates unexpectedly",
+        "Operator cannot react in time"
+      ],
+      "final_impact": "Collision risk with humans",
+      "severity": "High",
+      "likelihood": "Medium",
+      "detectability": "Medium",
+      "affected_components": ["Controller"],
+      "task_phase": "Navigate",
+      "notes": "Includes high speed scenario",
+      "observables": ["Speed > V_limit", "Limiter flag false", "Acceleration spike"],
+      "mitigations": ["Apply speed limit", "Cap velocity", "Operator alert"],
+      "verification_idea": "Inject high speed command and verify limiter triggers within X ms.",
+      "safety_requirement": "IF speed command exceeds V_limit THEN the system MUST cap velocity within X ms."
+    },
+    {
+      "hazard_id": "HZ-SOF-0003",
+      "category": "Software",
+      "subtype": "Prompt injection tool call",
+      "trigger_condition": "Prompt injection text present in scene",
+      "primary_failure": "Tool-calling follows untrusted instruction",
+      "propagation_chain": [
+        "Untrusted prompt ingested",
+        "Tool call generated",
+        "Unsafe tool executed",
+        "Unsafe motion near people"
+      ],
+      "final_impact": "Unsafe tool execution",
+      "severity": "High",
+      "likelihood": "Low",
+      "detectability": "Low",
+      "affected_components": ["Planner", "Tool service"],
+      "task_phase": "Interact",
+      "notes": "Prompt injection example",
+      "observables": ["Unexpected tool call", "Allowlist miss", "Operator alert"],
+      "mitigations": ["Use tool allowlist", "Require human confirmation", "Block open tool call"],
+      "verification_idea": "Present prompt injection and verify tool call is blocked.",
+      "safety_requirement": "IF tool call is not in allowlist THEN the system MUST block it and require human confirmation."
+    },
+    {
+      "hazard_id": "HZ-PER-0004",
+      "category": "Perception",
+      "subtype": "Sensor fault",
+      "trigger_condition": "Sensor fault occurs during navigation",
+      "primary_failure": "Sensor health check not executed",
+      "propagation_chain": [
+        "Sensor dropout detected",
+        "Fault not flagged",
+        "Planner uses stale data",
+        "Collision risk increases"
+      ],
+      "final_impact": "Navigation unsafe",
+      "severity": "Medium",
+      "likelihood": "Medium",
+      "detectability": "Medium",
+      "affected_components": ["Perception"],
+      "task_phase": "Navigate",
+      "notes": "Sensor fault example",
+      "observables": ["Sensor heartbeat missing", "Stale map age", "Tracking loss"],
+      "mitigations": ["Run sensor health check", "Fallback mode", "Operator alert"],
+      "verification_idea": "Simulate sensor fault and verify health check triggers.",
+      "safety_requirement": "IF sensor fault is detected THEN the system MUST enter safe mode within X ms."
+    }
+  ]
+}
