@@ -1,0 +1,35 @@
+# Human-readable system description (documentation only; not parsed by the
+# consistency checker). The machine input is safety_model.json in this folder.
+project:
+  name: "Mixed-signal SoC + integrated PMIC (demo)"
+  version: "0.1"
+  owner: "Tetsu"
+  goal:
+    - "Show that Synthetic Danger's ontology-driven consistency layer applies to
+       semiconductor / circuit design, not only Physical AI."
+    - "Adding this domain required ZERO engine code - only ontology data."
+
+system:
+  product_type: "Mixed-signal SoC with on-die power management IC"
+  high_level_description: >
+    A digital core (multiple clock domains) plus analog/PMIC block on one die.
+    High-speed serial IO, on-die voltage regulation, and a sensor interface.
+    Intended for an embedded controller inside an autonomous machine, so
+    digital-state corruption can, in principle, reach a physical actuator.
+  blocks:
+    - "Digital core (2 clock domains, CDC paths)"
+    - "On-die PMIC (buck regulators, sequencing)"
+    - "High-speed serial IO (low-capacitance pads)"
+    - "Analog sensor front-end"
+    - "Power/ground distribution network (PDN)"
+
+# Deliberately imperfect design intent, so the checker has real gaps to find:
+design_intent_notes:
+  - "ESD protection declared, but high-speed low-cap IO pads also declared
+     (a real capacitance tradeoff -> should trigger a mutex flag)."
+  - "Latch-up identified and guard rings added, but power sequencing measure
+     was forgotten."
+  - "Thermal runaway identified but neither OTP nor thermal design declared."
+  - "Metastability handled with a synchronizer, but the downstream digital
+     StateDesync hazard (which can reach the machine's control) is not carried
+     into the analysis - the cross-domain chain is left dangling."

@@ -1,0 +1,50 @@
+[
+  {
+    "gap_id": "GAP-001",
+    "gap_type": "MissingRequiredMeasure",
+    "impact_category": "Safety",
+    "severity": "Blocking",
+    "description": "Hazard 'Collision' (Critical) requires measure 'SM-ZONE-LIMIT' (Zone / geofence limiting), which is not declared.",
+    "recommended_action": "Declare and implement 'SM-ZONE-LIMIT', or justify its omission with a rationale.",
+    "related_finding_ids": [
+      "Collision",
+      "SM-ZONE-LIMIT"
+    ]
+  },
+  {
+    "gap_id": "GAP-002",
+    "gap_type": "MissingRequiredMeasure",
+    "impact_category": "Safety",
+    "severity": "Blocking",
+    "description": "Hazard 'UnexpectedEntry' (High) requires measure 'SM-PRESENCE-SENSING' (Human presence sensing (safety-rated)), which is not declared.",
+    "recommended_action": "Declare and implement 'SM-PRESENCE-SENSING', or justify its omission with a rationale.",
+    "related_finding_ids": [
+      "SM-PRESENCE-SENSING",
+      "UnexpectedEntry"
+    ]
+  },
+  {
+    "gap_id": "GAP-003",
+    "gap_type": "MissingRequiredMeasure",
+    "impact_category": "Safety",
+    "severity": "Blocking",
+    "description": "Hazard 'UnexpectedEntry' (High) requires measure 'SM-ZONE-LIMIT' (Zone / geofence limiting), which is not declared.",
+    "recommended_action": "Declare and implement 'SM-ZONE-LIMIT', or justify its omission with a rationale.",
+    "related_finding_ids": [
+      "SM-ZONE-LIMIT",
+      "UnexpectedEntry"
+    ]
+  },
+  {
+    "gap_id": "GAP-004",
+    "gap_type": "UncoveredCoreCategory",
+    "impact_category": "General",
+    "severity": "Advisory",
+    "description": "Domain 'physical_ai' core category 'Control' has zero identified hazards.",
+    "recommended_action": "Confirm 'Control' is genuinely out of scope, or add its hazards.",
+    "related_finding_ids": [
+      "Control",
+      "physical_ai"
+    ]
+  }
+]

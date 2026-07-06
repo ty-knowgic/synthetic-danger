@@ -1,0 +1,19 @@
+{
+  "system": {
+    "name": "Pick-and-place robot arm (demo)",
+    "domains": ["physical_ai"]
+  },
+  "present_hazards": [
+    "Collision",
+    "PinchPoint",
+    "Misclassification",
+    "UnexpectedEntry"
+  ],
+  "declared_measures": [
+    "SM-ESTOP-INDEP",
+    "SM-SPEED-LIMIT",
+    "SM-GUARDING",
+    "SM-PERCEPTION-REDUNDANCY"
+  ],
+  "addressed_hazards": ["HumanInjury"]
+}

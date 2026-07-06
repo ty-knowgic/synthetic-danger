@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReviewGap",
+  "description": "A structured review gap identified by the gap checker. Represents a missing review, unanswered question, or unaddressed concern that must be resolved before ECO approval.",
+  "type": "object",
+  "required": [
+    "gap_id",
+    "gap_type",
+    "description",
+    "severity",
+    "recommended_action"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "gap_id": {
+      "type": "string",
+      "description": "Stable unique identifier. Format: GAP-####. Example: GAP-001.",
+      "pattern": "^GAP-[0-9]{3,4}$"
+    },
+    "gap_type": {
+      "type": "string",
+      "description": "Classification of the gap type.",
+      "enum": [
+        "MissingDisciplineReview",
+        "UnansweredOpenQuestion",
+        "MissingEvidence",
+        "UncoveredImpactCategory",
+        "UnresolvedOpenItem",
+        "InsufficientChangeDescription",
+        "MissingRequiredMeasure",
+        "UnhandledPropagation",
+        "MutexViolation",
+        "UncoveredCoreCategory",
+        "UnknownOntologyReference"
+      ]
+    },
+    "discipline": {
+      "type": "string",
+      "description": "The discipline responsible for closing this gap, if applicable."
+    },
+    "impact_category": {
+      "type": "string",
+      "description": "The impact category this gap relates to, if applicable.",
+      "enum": ["Engineering", "Manufacturing", "Quality", "SupplyChain", "Regulatory", "Safety", "Cost", "Schedule", "General"]
+    },
+    "description": {
+      "type": "string",
+      "description": "Specific, actionable description of the gap. Not vague — state exactly what is missing.",
+      "minLength": 15
+    },
+    "severity": {
+      "type": "string",
+      "description": "Blocking: ECO should not proceed without resolving this gap. Advisory: ECO can proceed but reviewer should note.",
+      "enum": ["Blocking", "Advisory"]
+    },
+    "related_finding_ids": {
+      "type": "array",
+      "description": "Finding IDs that created or relate to this gap.",
+      "items": { "type": "string" }
+    },
+    "recommended_action": {
+      "type": "string",
+      "description": "Specific recommended action to close this gap.",
+      "minLength": 10
+    }
+  }
+}
