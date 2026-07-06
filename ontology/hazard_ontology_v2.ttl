@@ -1,0 +1,484 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sd:   <https://knowgic.tech/synthetic-danger/ontology#> .
+
+<https://knowgic.tech/synthetic-danger/ontology> a owl:Ontology ;
+    rdfs:comment "Synthetic Danger relational hazard ontology (auto-generated from hazard_ontology_v2.json)." .
+
+sd:Hazard        a owl:Class .
+sd:SafetyMeasure a owl:Class .
+sd:requiresMeasure a owl:ObjectProperty ; rdfs:domain sd:Hazard ; rdfs:range sd:SafetyMeasure .
+sd:propagatesTo    a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:domain sd:Hazard ; rdfs:range sd:Hazard .
+sd:severity        a owl:DatatypeProperty ; rdfs:domain sd:Hazard ; rdfs:range xsd:string .
+sd:inDomain        a owl:AnnotationProperty .
+
+
+# ── Safety measures ──
+sd:SM_ACTUATOR_HEADROOM a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Actuator authority headroom (anti-saturation)" ; sd:inDomain "physical_ai" .
+sd:SM_ANTIGLARE_SURFACE a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Anti-glare surfaces / exposure control" ; sd:inDomain "physical_ai" .
+sd:SM_BURNIN_DERATE a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Aging (NBTI/HCI) derating + burn-in" ; sd:inDomain "semiconductor" .
+sd:SM_CALIBRATION_CHECK a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Runtime calibration health check" ; sd:inDomain "physical_ai" .
+sd:SM_CDC_SYNC a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Clock-domain-crossing synchronizer" ; sd:inDomain "semiconductor" .
+sd:SM_CLOCK_TREE_BALANCE a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Clock tree skew/jitter balancing" ; sd:inDomain "semiconductor" .
+sd:SM_CONCURRENCY_CONTROL a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Concurrency control (locks/atomics)" ; sd:inDomain "shared" .
+sd:SM_CONFIG_VALIDATION a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Configuration schema validation" ; sd:inDomain "shared" .
+sd:SM_CONTROL_TUNING a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Control loop tuning / stability margin" ; sd:inDomain "physical_ai" .
+sd:SM_CURRENT_LIMIT a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Current limiting / fuse / e-fuse" ; sd:inDomain "shared" .
+sd:SM_DECAP_BUDGET a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Decoupling capacitance budget" ; sd:inDomain "semiconductor" .
+sd:SM_DROP_CATCH a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Load retention / drop containment" ; sd:inDomain "physical_ai" .
+sd:SM_ECC_TMR a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "ECC / triple-modular redundancy (soft errors)" ; sd:inDomain "semiconductor" .
+sd:SM_EM_SIGNOFF a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Electromigration current-density sign-off" ; sd:inDomain "semiconductor" .
+sd:SM_EMC_DESIGN a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "EMC design + immunity testing" ; sd:inDomain "physical_ai" .
+sd:SM_EMI_SHIELDING a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "EMI shielding / return-path control" ; sd:inDomain "semiconductor" .
+sd:SM_EOS_DERATING a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Electrical overstress derating + abs-max sign-off" ; sd:inDomain "semiconductor" .
+sd:SM_ESD_PROT a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "On-die ESD protection network (clamps/diodes)" ; sd:inDomain "semiconductor" .
+sd:SM_ESTOP_INDEP a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Independent hardware E-Stop circuit" ; sd:inDomain "physical_ai" .
+sd:SM_ESTOP_SELFTEST a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "E-Stop periodic self-test / diagnostics" ; sd:inDomain "physical_ai" .
+sd:SM_EXCEPTION_HANDLER a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Exception handling + safe fallback" ; sd:inDomain "shared" .
+sd:SM_FASTENER_TORQUE a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Fastener torque spec + verification" ; sd:inDomain "physical_ai" .
+sd:SM_GLITCH_FILTER a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Clock glitch filter / clean muxing" ; sd:inDomain "semiconductor" .
+sd:SM_GROUNDING_BONDING a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Grounding / bonding + RCD protection" ; sd:inDomain "physical_ai" .
+sd:SM_GUARD_RING a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Guard rings / substrate contacts (latch-up)" ; sd:inDomain "semiconductor" .
+sd:SM_GUARDING a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Physical guarding / fencing" ; sd:inDomain "physical_ai" .
+sd:SM_HMI_CLARITY a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "HMI clarity / unambiguous feedback" ; sd:inDomain "physical_ai" .
+sd:SM_HS_IO_LOWCAP a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "High-speed IO low-capacitance pad (no full ESD clamp)" ; sd:inDomain "semiconductor" .
+sd:SM_INGRESS_PROTECTION a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Ingress protection (IP) rating" ; sd:inDomain "physical_ai" .
+sd:SM_INRUSH_LIMIT a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Inrush current limiting (soft-start)" ; sd:inDomain "semiconductor" .
+sd:SM_INTERFACE_CONTRACT a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Interface contract + version check" ; sd:inDomain "physical_ai" .
+sd:SM_LATENCY_BUDGET a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Control latency budget + monitoring" ; sd:inDomain "physical_ai" .
+sd:SM_LIGHTING_SPEC a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Minimum lighting specification" ; sd:inDomain "physical_ai" .
+sd:SM_LOAD_DERATING a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Payload / load derating margin" ; sd:inDomain "physical_ai" .
+sd:SM_MAINT_SCHEDULE a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Preventive maintenance schedule" ; sd:inDomain "physical_ai" .
+sd:SM_MEMORY_BUDGET a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Memory budget + leak watchdog" ; sd:inDomain "shared" .
+sd:SM_NETWORK_QOS a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Network QoS / latency bound" ; sd:inDomain "physical_ai" .
+sd:SM_ODD_MONITOR a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Operational Design Domain monitor" ; sd:inDomain "physical_ai" .
+sd:SM_OTP a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Over-temperature protection / shutdown" ; sd:inDomain "semiconductor" .
+sd:SM_PDN_DECOUPLING a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Power delivery network decoupling" ; sd:inDomain "semiconductor" .
+sd:SM_PERCEPTION_REDUNDANCY a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Redundant / diverse perception channel" ; sd:inDomain "physical_ai" .
+sd:SM_PLANNER_FALLBACK a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Planner fallback / degraded mode" ; sd:inDomain "physical_ai" .
+sd:SM_POWER_BACKUP a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Backup power / graceful power-loss handling" ; sd:inDomain "physical_ai" .
+sd:SM_POWER_SEQ a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Controlled power-up/down sequencing" ; sd:inDomain "semiconductor" .
+sd:SM_PPE_ENFORCEMENT a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "PPE requirement + enforcement" ; sd:inDomain "physical_ai" .
+sd:SM_PRESENCE_SENSING a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Human presence sensing (safety-rated)" ; sd:inDomain "physical_ai" .
+sd:SM_REGRESSION_TEST a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Regression test gate on update" ; sd:inDomain "shared" .
+sd:SM_SAFE_STATE a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Defined safe-state / fail-safe transition" ; sd:inDomain "physical_ai" .
+sd:SM_SENSOR_ALIGNMENT a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Sensor-actuator alignment calibration" ; sd:inDomain "physical_ai" .
+sd:SM_SEQ_CONTROLLER a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Dedicated power-sequencing controller" ; sd:inDomain "semiconductor" .
+sd:SM_SI_SPACING a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Signal-integrity spacing rules" ; sd:inDomain "semiconductor" .
+sd:SM_SPEED_LIMIT a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Speed limiting in shared workspace" ; sd:inDomain "physical_ai" .
+sd:SM_STA_SIGNOFF a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Static timing analysis sign-off (setup/hold)" ; sd:inDomain "semiconductor" .
+sd:SM_STATE_CONSISTENCY_CHECK a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Runtime state consistency / watchdog" ; sd:inDomain "shared" .
+sd:SM_TDDB_SIGNOFF a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Time-dependent dielectric breakdown sign-off" ; sd:inDomain "semiconductor" .
+sd:SM_TERMINATION a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Transmission-line termination" ; sd:inDomain "semiconductor" .
+sd:SM_THERMAL_DESIGN a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Thermal design (theta-JA budget, spreading)" ; sd:inDomain "semiconductor" .
+sd:SM_THERMAL_ENVELOPE a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Operating thermal envelope spec" ; sd:inDomain "physical_ai" .
+sd:SM_TIME_SYNC a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Time synchronization across subsystems" ; sd:inDomain "physical_ai" .
+sd:SM_TOOL_CHECK a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Tool / end-effector compatibility check" ; sd:inDomain "physical_ai" .
+sd:SM_TRAINING_PROGRAM a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Operator training + procedures" ; sd:inDomain "physical_ai" .
+sd:SM_VIBRATION_ISOLATION a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Vibration isolation / damping" ; sd:inDomain "physical_ai" .
+sd:SM_ZONE_LIMIT a owl:Class ; rdfs:subClassOf sd:SafetyMeasure ; rdfs:label "Zone / geofence limiting" ; sd:inDomain "physical_ai" .
+
+# ── Hazards ──
+sd:AttenuationLoss a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_TERMINATION ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:SetupHoldViolation ] ;
+    rdfs:label "Channel attenuation closes eye" ; sd:severity "Low" ; sd:inDomain "semiconductor" .
+sd:Brownout a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_PDN_DECOUPLING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:SetupHoldViolation ] ;
+    rdfs:label "On-die supply brownout" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:BrownoutElec a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_POWER_BACKUP ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:PowerLoss ] ;
+    rdfs:label "System-level supply sag" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:CalibrationDrift a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_CALIBRATION_CHECK ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Misclassification ] ;
+    rdfs:label "Calibration drifts over time" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:ClockDomainCrossing a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_CDC_SYNC ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Metastability ] ;
+    rdfs:label "Unsynchronized clock domain crossing" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:ClockGlitch a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_GLITCH_FILTER ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Metastability ] ;
+    rdfs:label "Spurious clock edge" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:Collision a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ESTOP_INDEP ] ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_SPEED_LIMIT ] ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ZONE_LIMIT ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:HumanInjury ] ;
+    rdfs:label "Machine strikes a person or object" ; sd:severity "Critical" ; sd:inDomain "physical_ai" .
+sd:ConfigError a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_CONFIG_VALIDATION ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:StateDesync ] ;
+    rdfs:label "Invalid configuration applied" ; sd:severity "Medium" ; sd:inDomain "shared" .
+sd:Crosstalk a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_SI_SPACING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Metastability ] ;
+    rdfs:label "Aggressor net couples into victim" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:DecapInsufficiency a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_DECAP_BUDGET ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:IRDrop ] ;
+    rdfs:label "Insufficient decoupling capacitance" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:Delay a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_LATENCY_BUDGET ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:UnsafeRecovery ] ;
+    rdfs:label "Excessive control loop delay" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:DeviceFailure a owl:Class ;
+    rdfs:subClassOf sd:Hazard ;
+    rdfs:label "Permanent device failure endpoint" ; sd:severity "Critical" ; sd:inDomain "semiconductor" .
+sd:DielectricBreakdown a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        sd:EOS ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_TDDB_SIGNOFF ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:DeviceFailure ] ;
+    rdfs:label "Time-dependent dielectric breakdown" ; sd:severity "Critical" ; sd:inDomain "semiconductor" .
+sd:DomainShift a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ODD_MONITOR ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Misclassification ] ;
+    rdfs:label "Inputs drift outside training/ODD" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:DroppedObject a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_DROP_CATCH ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:HumanInjury ] ;
+    rdfs:label "Handled load falls" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:Dust a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_INGRESS_PROTECTION ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Occlusion ] ;
+    rdfs:label "Dust contamination" ; sd:severity "Low" ; sd:inDomain "physical_ai" .
+sd:EMI a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_EMC_DESIGN ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:StateDesync ] ;
+    rdfs:label "Electromagnetic interference corrupts signals" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:EMIemission a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_EMI_SHIELDING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Crosstalk ] ;
+    rdfs:label "Radiated/conducted EMI emission" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:EOS a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_EOS_DERATING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:GateOxideBreakdown ] ;
+    rdfs:label "Electrical overstress beyond abs-max" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:ESD_Damage a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        sd:EOS ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ESD_PROT ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:GateOxideBreakdown ] ;
+    rdfs:label "Electrostatic discharge damages device" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:EStopFailure a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ESTOP_INDEP ] ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ESTOP_SELFTEST ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Collision ] ;
+    rdfs:label "Emergency stop fails to cut motion" ; sd:severity "Critical" ; sd:inDomain "physical_ai" .
+sd:Electromigration a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_EM_SIGNOFF ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:OpenCircuitFailure ] ;
+    rdfs:label "Metal atom migration voids interconnect" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:FastenerFailure a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_FASTENER_TORQUE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_MAINT_SCHEDULE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:DroppedObject ] ;
+    rdfs:label "Fastener/joint loosens or breaks" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:GateOxideBreakdown a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_EOS_DERATING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:DeviceFailure ] ;
+    rdfs:label "Gate dielectric breaks down" ; sd:severity "Critical" ; sd:inDomain "semiconductor" .
+sd:GlareReflection a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ANTIGLARE_SURFACE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Misclassification ] ;
+    rdfs:label "Glare corrupts perception" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:GroundBounce a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_DECAP_BUDGET ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:SetupHoldViolation ] ;
+    rdfs:label "Simultaneous-switching ground bounce" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:GroundFault a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_GROUNDING_BONDING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:HumanInjury ] ;
+    rdfs:label "Fault current to chassis/earth" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:HRIConfusion a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_HMI_CLARITY ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Misuse ] ;
+    rdfs:label "Human misreads machine intent" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:HumanInjury a owl:Class ;
+    rdfs:subClassOf sd:Hazard ;
+    rdfs:label "Harm endpoint: injury to a person" ; sd:severity "Critical" ; sd:inDomain "physical_ai" .
+sd:Humidity a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_INGRESS_PROTECTION ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:GroundFault ] ;
+    rdfs:label "Humidity/condensation ingress" ; sd:severity "Low" ; sd:inDomain "physical_ai" .
+sd:IRDrop a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_PDN_DECOUPLING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:SetupHoldViolation ] ;
+    rdfs:label "Supply voltage droop under load" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:ISI a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_TERMINATION ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:SetupHoldViolation ] ;
+    rdfs:label "Inter-symbol interference" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:InrushCurrent a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_INRUSH_LIMIT ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Brownout ] ;
+    rdfs:label "Power-on inrush surge" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:InterfaceMismatch a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_INTERFACE_CONTRACT ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:StateDesync ] ;
+    rdfs:label "Incompatible interface versions/semantics" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:LatchUp a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_GUARD_RING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_POWER_SEQ ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:ThermalRunaway ] ;
+    rdfs:label "Parasitic SCR latch-up shorts supply" ; sd:severity "Critical" ; sd:inDomain "semiconductor" .
+sd:LowContrast a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_LIGHTING_SPEC ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Misclassification ] ;
+    rdfs:label "Low contrast hides objects" ; sd:severity "Low" ; sd:inDomain "physical_ai" .
+sd:MemoryLeak a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_MEMORY_BUDGET ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:UnhandledException ] ;
+    rdfs:label "Resource exhaustion over time" ; sd:severity "Medium" ; sd:inDomain "shared" .
+sd:Metastability a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_CDC_SYNC ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:StateDesync ] ;
+    rdfs:label "Flip-flop enters metastable state (CDC)" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:Misclassification a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_PERCEPTION_REDUNDANCY ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Collision ] ;
+    rdfs:label "Perception mislabels object/person" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:Misuse a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_TRAINING_PROGRAM ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:UnexpectedEntry ] ;
+    rdfs:label "Operator uses machine outside intent" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:MotionBlur a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_PERCEPTION_REDUNDANCY ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Misclassification ] ;
+    rdfs:label "Motion blur degrades detection" ; sd:severity "Low" ; sd:inDomain "physical_ai" .
+sd:NBTI_HCI a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_BURNIN_DERATE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:SetupHoldViolation ] ;
+    rdfs:label "Bias-temperature / hot-carrier aging" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:NetworkLatency a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_NETWORK_QOS ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Delay ] ;
+    rdfs:label "Network latency/jitter in control path" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:Occlusion a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_PERCEPTION_REDUNDANCY ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Misclassification ] ;
+    rdfs:label "Sensor view occluded" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:OpenCircuitFailure a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:DeviceFailure ] ;
+    rdfs:label "Interconnect opens" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:Oscillation a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_CONTROL_TUNING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:UnsafeRecovery ] ;
+    rdfs:label "Sustained control oscillation" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:Overcurrent a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_CURRENT_LIMIT ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:ThermalRunaway ] ;
+    rdfs:label "Device-level overcurrent" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:OvercurrentElec a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_CURRENT_LIMIT ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:PowerLoss ] ;
+    rdfs:label "System overcurrent condition" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:Overload a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_LOAD_DERATING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:FastenerFailure ] ;
+    rdfs:label "Load exceeds structural limit" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:Overshoot a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_CONTROL_TUNING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Collision ] ;
+    rdfs:label "Control overshoots target" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:PPEViolation a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_PPE_ENFORCEMENT ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:HumanInjury ] ;
+    rdfs:label "Required PPE not worn" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:PinchPoint a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_GUARDING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:HumanInjury ] ;
+    rdfs:label "Body part caught between moving parts" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:PlannerFailure a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_PLANNER_FALLBACK ] ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_SAFE_STATE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Collision ] ;
+    rdfs:label "Motion/task planner produces unsafe plan" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:PoorLighting a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_LIGHTING_SPEC ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:LowContrast ] ;
+    rdfs:label "Insufficient scene lighting" ; sd:severity "Low" ; sd:inDomain "physical_ai" .
+sd:PowerLoss a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_POWER_BACKUP ] ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_SAFE_STATE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:UnsafeRecovery ] ;
+    rdfs:label "Loss of motive/logic power" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:PowerSequencing a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_SEQ_CONTROLLER ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:LatchUp ] ;
+    rdfs:label "Rails power up/down in wrong order" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:RaceCondition a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_CONCURRENCY_CONTROL ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:StateDesync ] ;
+    rdfs:label "Concurrency race corrupts state" ; sd:severity "High" ; sd:inDomain "shared" .
+sd:RaceConditionHW a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_STA_SIGNOFF ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Metastability ] ;
+    rdfs:label "Combinational race in logic" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:Reflection a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_TERMINATION ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:SetupHoldViolation ] ;
+    rdfs:label "Impedance-mismatch reflection" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:ReflectiveSurfaces a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ANTIGLARE_SURFACE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:GlareReflection ] ;
+    rdfs:label "Reflective surfaces mislead sensors" ; sd:severity "Low" ; sd:inDomain "physical_ai" .
+sd:Ringing a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_TERMINATION ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:SetupHoldViolation ] ;
+    rdfs:label "Overshoot/undershoot ringing" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:SEU a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ECC_TMR ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:StateDesync ] ;
+    rdfs:label "Single-event upset flips a bit" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:Saturation a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ACTUATOR_HEADROOM ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:UnsafeRecovery ] ;
+    rdfs:label "Actuator saturates, loses authority" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:SensorActuatorMisalignment a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_SENSOR_ALIGNMENT ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Misclassification ] ;
+    rdfs:label "Sensor and actuator frames misaligned" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:SetupHoldViolation a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_STA_SIGNOFF ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Metastability ] ;
+    rdfs:label "Setup/hold timing violated at a flop" ; sd:severity "High" ; sd:inDomain "semiconductor" .
+sd:SkewJitter a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_CLOCK_TREE_BALANCE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:SetupHoldViolation ] ;
+    rdfs:label "Clock skew/jitter erodes margin" ; sd:severity "Medium" ; sd:inDomain "semiconductor" .
+sd:StateDesync a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_STATE_CONSISTENCY_CHECK ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:UnsafeRecovery ] ;
+    rdfs:label "Controller state diverges from reality" ; sd:severity "High" ; sd:inDomain "shared" .
+sd:TemperatureExtreme a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_THERMAL_ENVELOPE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:WearAndTear ] ;
+    rdfs:label "Ambient temperature out of range" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:ThermalRunaway a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_OTP ] ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_THERMAL_DESIGN ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:GateOxideBreakdown ] ;
+    rdfs:label "Self-reinforcing overheating" ; sd:severity "Critical" ; sd:inDomain "semiconductor" .
+sd:TimingMismatch a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_TIME_SYNC ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:StateDesync ] ;
+    rdfs:label "Subsystem clocks/timelines mismatched" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:ToolingMismatch a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_TOOL_CHECK ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:InterfaceMismatch ] ;
+    rdfs:label "Wrong/incompatible tool or end-effector" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:TrainingGap a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_TRAINING_PROGRAM ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Misuse ] ;
+    rdfs:label "Operator training insufficient" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:UnexpectedEntry a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_ZONE_LIMIT ] ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_PRESENCE_SENSING ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Collision ] ;
+    rdfs:label "Person enters hazardous zone unexpectedly" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:UnhandledException a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_EXCEPTION_HANDLER ] ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_SAFE_STATE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:StateDesync ] ;
+    rdfs:label "Unhandled fault crashes/stalls logic" ; sd:severity "High" ; sd:inDomain "shared" .
+sd:UnsafeRecovery a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_SAFE_STATE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:Collision ] ;
+    rdfs:label "Fault recovery enters unsafe motion" ; sd:severity "High" ; sd:inDomain "physical_ai" .
+sd:UpdateRegression a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_REGRESSION_TEST ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:StateDesync ] ;
+    rdfs:label "Software update regresses behavior" ; sd:severity "High" ; sd:inDomain "shared" .
+sd:Vibration a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_VIBRATION_ISOLATION ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:FastenerFailure ] ;
+    rdfs:label "Environmental vibration" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+sd:WearAndTear a owl:Class ;
+    rdfs:subClassOf sd:Hazard ,
+        [ a owl:Restriction ; owl:onProperty sd:requiresMeasure ; owl:someValuesFrom sd:SM_MAINT_SCHEDULE ] ,
+        [ a owl:Restriction ; owl:onProperty sd:propagatesTo ; owl:someValuesFrom sd:FastenerFailure ] ;
+    rdfs:label "Progressive mechanical wear" ; sd:severity "Medium" ; sd:inDomain "physical_ai" .
+
+# ── Incompatible measures (disjoint) ──
+[ a owl:AllDisjointClasses ; owl:members ( sd:SM_ESD_PROT sd:SM_HS_IO_LOWCAP ) ] .
+[ a owl:AllDisjointClasses ; owl:members ( sd:SM_GUARDING sd:SM_PRESENCE_SENSING ) ] .

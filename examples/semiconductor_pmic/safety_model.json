@@ -1,0 +1,25 @@
+{
+  "system": {
+    "name": "Mixed-signal SoC + integrated PMIC (demo)",
+    "domains": ["semiconductor", "shared"]
+  },
+  "present_hazards": [
+    "ESD_Damage",
+    "LatchUp",
+    "ThermalRunaway",
+    "IRDrop",
+    "SetupHoldViolation",
+    "Metastability",
+    "Crosstalk"
+  ],
+  "declared_measures": [
+    "SM-ESD-PROT",
+    "SM-HS-IO-LOWCAP",
+    "SM-GUARD-RING",
+    "SM-PDN-DECOUPLING",
+    "SM-STA-SIGNOFF",
+    "SM-CDC-SYNC",
+    "SM-SI-SPACING"
+  ],
+  "addressed_hazards": []
+}

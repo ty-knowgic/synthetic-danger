@@ -1,0 +1,98 @@
+[
+  {
+    "gap_id": "GAP-001",
+    "gap_type": "MissingRequiredMeasure",
+    "impact_category": "Safety",
+    "severity": "Blocking",
+    "description": "Hazard 'LatchUp' (Critical) requires measure 'SM-POWER-SEQ' (Controlled power-up/down sequencing), which is not declared.",
+    "recommended_action": "Declare and implement 'SM-POWER-SEQ', or justify its omission with a rationale.",
+    "related_finding_ids": [
+      "LatchUp",
+      "SM-POWER-SEQ"
+    ]
+  },
+  {
+    "gap_id": "GAP-002",
+    "gap_type": "MissingRequiredMeasure",
+    "impact_category": "Safety",
+    "severity": "Blocking",
+    "description": "Hazard 'ThermalRunaway' (Critical) requires measure 'SM-OTP' (Over-temperature protection / shutdown), which is not declared.",
+    "recommended_action": "Declare and implement 'SM-OTP', or justify its omission with a rationale.",
+    "related_finding_ids": [
+      "SM-OTP",
+      "ThermalRunaway"
+    ]
+  },
+  {
+    "gap_id": "GAP-003",
+    "gap_type": "MissingRequiredMeasure",
+    "impact_category": "Safety",
+    "severity": "Blocking",
+    "description": "Hazard 'ThermalRunaway' (Critical) requires measure 'SM-THERMAL-DESIGN' (Thermal design (theta-JA budget, spreading)), which is not declared.",
+    "recommended_action": "Declare and implement 'SM-THERMAL-DESIGN', or justify its omission with a rationale.",
+    "related_finding_ids": [
+      "SM-THERMAL-DESIGN",
+      "ThermalRunaway"
+    ]
+  },
+  {
+    "gap_id": "GAP-004",
+    "gap_type": "MutexViolation",
+    "impact_category": "General",
+    "severity": "Blocking",
+    "description": "Incompatible measures 'SM-ESD-PROT' and 'SM-HS-IO-LOWCAP' are both declared. Full ESD clamp structures add pad capacitance that can violate high-speed low-cap IO budgets; declaring both needs an explicit tradeoff justification (segmented ESD, sacrificial rail).",
+    "recommended_action": "Resolve the conflict or record an explicit engineering tradeoff justification.",
+    "related_finding_ids": [
+      "SM-ESD-PROT",
+      "SM-HS-IO-LOWCAP"
+    ]
+  },
+  {
+    "gap_id": "GAP-005",
+    "gap_type": "UnhandledPropagation",
+    "impact_category": "Safety",
+    "severity": "Blocking",
+    "description": "Hazard 'ESD_Damage' propagates to 'GateOxideBreakdown' (Critical), which is neither identified nor addressed. The causal chain is dropped.",
+    "recommended_action": "Add 'GateOxideBreakdown' to the analysis (present_hazards) or list it in addressed_hazards with its mitigation.",
+    "related_finding_ids": [
+      "ESD_Damage",
+      "GateOxideBreakdown"
+    ]
+  },
+  {
+    "gap_id": "GAP-006",
+    "gap_type": "UnhandledPropagation",
+    "impact_category": "Safety",
+    "severity": "Blocking",
+    "description": "Hazard 'Metastability' propagates to 'StateDesync' (High), which is neither identified nor addressed. The causal chain is dropped.",
+    "recommended_action": "Add 'StateDesync' to the analysis (present_hazards) or list it in addressed_hazards with its mitigation.",
+    "related_finding_ids": [
+      "Metastability",
+      "StateDesync"
+    ]
+  },
+  {
+    "gap_id": "GAP-007",
+    "gap_type": "UnhandledPropagation",
+    "impact_category": "Safety",
+    "severity": "Blocking",
+    "description": "Hazard 'ThermalRunaway' propagates to 'GateOxideBreakdown' (Critical), which is neither identified nor addressed. The causal chain is dropped.",
+    "recommended_action": "Add 'GateOxideBreakdown' to the analysis (present_hazards) or list it in addressed_hazards with its mitigation.",
+    "related_finding_ids": [
+      "GateOxideBreakdown",
+      "ThermalRunaway"
+    ]
+  },
+  {
+    "gap_id": "GAP-008",
+    "gap_type": "UncoveredCoreCategory",
+    "impact_category": "General",
+    "severity": "Advisory",
+    "description": "Domain 'shared' core category 'Software' has zero identified hazards.",
+    "recommended_action": "Confirm 'Software' is genuinely out of scope, or add its hazards.",
+    "related_finding_ids": [
+      "Software",
+      "shared"
+    ]
+  }
+]

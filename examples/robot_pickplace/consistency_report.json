@@ -1,0 +1,65 @@
+{
+  "system": {
+    "name": "Pick-and-place robot arm (demo)",
+    "domains": [
+      "physical_ai"
+    ]
+  },
+  "ontology_version": "2.1.0",
+  "counts": {
+    "present_hazards": 4,
+    "declared_measures": 4,
+    "violations": 4,
+    "blocking": 3,
+    "advisory": 1
+  },
+  "completeness_score": 35,
+  "verdict": "HOLD - blocking consistency violations must be resolved",
+  "violations": [
+    {
+      "axiom": "missing_required_measure",
+      "severity": "Blocking",
+      "subject": "Collision",
+      "message": "Hazard 'Collision' (Critical) requires measure 'SM-ZONE-LIMIT' (Zone / geofence limiting), which is not declared.",
+      "recommended_action": "Declare and implement 'SM-ZONE-LIMIT', or justify its omission with a rationale.",
+      "related": [
+        "Collision",
+        "SM-ZONE-LIMIT"
+      ]
+    },
+    {
+      "axiom": "missing_required_measure",
+      "severity": "Blocking",
+      "subject": "UnexpectedEntry",
+      "message": "Hazard 'UnexpectedEntry' (High) requires measure 'SM-PRESENCE-SENSING' (Human presence sensing (safety-rated)), which is not declared.",
+      "recommended_action": "Declare and implement 'SM-PRESENCE-SENSING', or justify its omission with a rationale.",
+      "related": [
+        "SM-PRESENCE-SENSING",
+        "UnexpectedEntry"
+      ]
+    },
+    {
+      "axiom": "missing_required_measure",
+      "severity": "Blocking",
+      "subject": "UnexpectedEntry",
+      "message": "Hazard 'UnexpectedEntry' (High) requires measure 'SM-ZONE-LIMIT' (Zone / geofence limiting), which is not declared.",
+      "recommended_action": "Declare and implement 'SM-ZONE-LIMIT', or justify its omission with a rationale.",
+      "related": [
+        "SM-ZONE-LIMIT",
+        "UnexpectedEntry"
+      ]
+    },
+    {
+      "axiom": "uncovered_core_category",
+      "severity": "Advisory",
+      "subject": "physical_ai/Control",
+      "message": "Domain 'physical_ai' core category 'Control' has zero identified hazards.",
+      "recommended_action": "Confirm 'Control' is genuinely out of scope, or add its hazards.",
+      "related": [
+        "Control",
+        "physical_ai"
+      ]
+    }
+  ],
+  "reasoning": false
+}

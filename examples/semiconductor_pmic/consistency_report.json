@@ -1,0 +1,110 @@
+{
+  "system": {
+    "name": "Mixed-signal SoC + integrated PMIC (demo)",
+    "domains": [
+      "semiconductor",
+      "shared"
+    ]
+  },
+  "ontology_version": "2.1.0",
+  "counts": {
+    "present_hazards": 7,
+    "declared_measures": 7,
+    "violations": 8,
+    "blocking": 7,
+    "advisory": 1
+  },
+  "completeness_score": 15,
+  "verdict": "HOLD - blocking consistency violations must be resolved",
+  "violations": [
+    {
+      "axiom": "missing_required_measure",
+      "severity": "Blocking",
+      "subject": "LatchUp",
+      "message": "Hazard 'LatchUp' (Critical) requires measure 'SM-POWER-SEQ' (Controlled power-up/down sequencing), which is not declared.",
+      "recommended_action": "Declare and implement 'SM-POWER-SEQ', or justify its omission with a rationale.",
+      "related": [
+        "LatchUp",
+        "SM-POWER-SEQ"
+      ]
+    },
+    {
+      "axiom": "missing_required_measure",
+      "severity": "Blocking",
+      "subject": "ThermalRunaway",
+      "message": "Hazard 'ThermalRunaway' (Critical) requires measure 'SM-OTP' (Over-temperature protection / shutdown), which is not declared.",
+      "recommended_action": "Declare and implement 'SM-OTP', or justify its omission with a rationale.",
+      "related": [
+        "SM-OTP",
+        "ThermalRunaway"
+      ]
+    },
+    {
+      "axiom": "missing_required_measure",
+      "severity": "Blocking",
+      "subject": "ThermalRunaway",
+      "message": "Hazard 'ThermalRunaway' (Critical) requires measure 'SM-THERMAL-DESIGN' (Thermal design (theta-JA budget, spreading)), which is not declared.",
+      "recommended_action": "Declare and implement 'SM-THERMAL-DESIGN', or justify its omission with a rationale.",
+      "related": [
+        "SM-THERMAL-DESIGN",
+        "ThermalRunaway"
+      ]
+    },
+    {
+      "axiom": "mutex_violation",
+      "severity": "Blocking",
+      "subject": "SM-ESD-PROT+SM-HS-IO-LOWCAP",
+      "message": "Incompatible measures 'SM-ESD-PROT' and 'SM-HS-IO-LOWCAP' are both declared. Full ESD clamp structures add pad capacitance that can violate high-speed low-cap IO budgets; declaring both needs an explicit tradeoff justification (segmented ESD, sacrificial rail).",
+      "recommended_action": "Resolve the conflict or record an explicit engineering tradeoff justification.",
+      "related": [
+        "SM-ESD-PROT",
+        "SM-HS-IO-LOWCAP"
+      ]
+    },
+    {
+      "axiom": "unhandled_propagation",
+      "severity": "Blocking",
+      "subject": "ESD_Damage",
+      "message": "Hazard 'ESD_Damage' propagates to 'GateOxideBreakdown' (Critical), which is neither identified nor addressed. The causal chain is dropped.",
+      "recommended_action": "Add 'GateOxideBreakdown' to the analysis (present_hazards) or list it in addressed_hazards with its mitigation.",
+      "related": [
+        "ESD_Damage",
+        "GateOxideBreakdown"
+      ]
+    },
+    {
+      "axiom": "unhandled_propagation",
+      "severity": "Blocking",
+      "subject": "Metastability",
+      "message": "Hazard 'Metastability' propagates to 'StateDesync' (High), which is neither identified nor addressed. The causal chain is dropped.",
+      "recommended_action": "Add 'StateDesync' to the analysis (present_hazards) or list it in addressed_hazards with its mitigation.",
+      "related": [
+        "Metastability",
+        "StateDesync"
+      ]
+    },
+    {
+      "axiom": "unhandled_propagation",
+      "severity": "Blocking",
+      "subject": "ThermalRunaway",
+      "message": "Hazard 'ThermalRunaway' propagates to 'GateOxideBreakdown' (Critical), which is neither identified nor addressed. The causal chain is dropped.",
+      "recommended_action": "Add 'GateOxideBreakdown' to the analysis (present_hazards) or list it in addressed_hazards with its mitigation.",
+      "related": [
+        "GateOxideBreakdown",
+        "ThermalRunaway"
+      ]
+    },
+    {
+      "axiom": "uncovered_core_category",
+      "severity": "Advisory",
+      "subject": "shared/Software",
+      "message": "Domain 'shared' core category 'Software' has zero identified hazards.",
+      "recommended_action": "Confirm 'Software' is genuinely out of scope, or add its hazards.",
+      "related": [
+        "Software",
+        "shared"
+      ]
+    }
+  ],
+  "reasoning": false
+}
